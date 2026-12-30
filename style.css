@@ -1,0 +1,77 @@
+/* Look: blue road signs on a pale road surface. */
+:root {
+  color-scheme: light dark;
+  --ground: #e9eef1; --field: #ffffff; --ink: #1d252b; --quiet: #54626c; --line: #8b99a3;
+  --sign: #0b4ea2; --link: #0b4ea2; --bad: #a3221b; --good: #17653a; --note: #fbe3a1; --note-ink: #3d2f00;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ground: #1f272d; --field: #2b353c; --ink: #eef2f4; --quiet: #aebac2; --line: #71808a;
+    --link: #9cc5fb; --bad: #ffaaa2; --good: #8fdcae; --note: #4d3f13; --note-ink: #fdeec2; }
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body {
+  background: var(--ground); color: var(--ink); min-height: 100dvh; max-width: 34rem; margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 1rem) 1.25rem calc(env(safe-area-inset-bottom) + 2rem);
+  font: 1.0625rem/1.45 "DIN Alternate", Bahnschrift, "Roboto Condensed", Roboto, system-ui, sans-serif;
+}
+header { display: flex; justify-content: space-between; align-items: center; min-height: 3rem; margin-bottom: 1rem; }
+h1 { font-size: 1.5rem; line-height: 1.2; }
+h2 { font-size: 1.375rem; line-height: 1.25; overflow-wrap: anywhere; }
+label { display: block; margin: 1.125rem 0 .375rem; font-weight: 700; }
+.optional { font-weight: 400; color: var(--quiet); }
+input { font: inherit; }
+input[type=text], input[type=password] {
+  width: 100%; min-height: 3.25rem; padding: .5rem .875rem; font-size: 1.1875rem;
+  color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 6px;
+}
+input::placeholder { color: var(--quiet); opacity: .8; }
+.secret { display: flex; gap: .25rem; }
+.secret input { min-width: 0; }
+.check { display: flex; align-items: center; gap: .625rem; min-height: 3rem; font-weight: 400; }
+.check input { width: 1.375rem; height: 1.375rem; accent-color: var(--sign); }
+
+button, .button { font: inherit; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: default; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 1.5rem;
+  background: var(--sign); color: #fff; border: 0; border-radius: 6px; text-decoration: none; }
+.button:disabled { opacity: .7; }
+.plain { min-height: 3rem; padding: 0 .625rem; background: none; border: 0; color: var(--link); white-space: nowrap; }
+.inline { padding-left: 0; }
+header .plain, .bar .plain, .waiting .plain { margin-right: -.625rem; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1rem; }
+
+/* The sign: solid blue with the white line set in from its edge. */
+.sign { background: var(--sign); color: #fff; border: 0; border-radius: 16px;
+  box-shadow: inset 0 0 0 5px var(--sign), inset 0 0 0 8px #fff; }
+.share { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+  width: 100%; min-height: 15rem; margin-top: 1.75rem; padding: 1.75rem; font-size: 1.625rem; line-height: 1.2; }
+.share svg { width: 4rem; fill: #fff; }
+.share:active { filter: brightness(.88); }
+.share:disabled svg { animation: search 1.2s ease-in-out infinite alternate; }
+@keyframes search { to { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .share:disabled svg { animation: none; } }
+
+.position { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin-top: 1rem; font-variant-numeric: tabular-nums; }
+.position span + span, .quiet { color: var(--quiet); }
+.quiet { margin-top: 1rem; }
+.message { margin-top: 1rem; padding: .75rem 1rem; background: var(--note); color: var(--note-ink); border-radius: 6px; }
+.message.error, .message.ok { background: var(--field); border: 1px solid; }
+.message.error { color: var(--bad); }
+.message.ok { color: var(--good); font-weight: 700; }
+.waiting, .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .5rem; }
+.bar { margin: 0; }
+.bar .quiet { margin: 0; }
+
+ul { list-style: none; padding: 0; }
+.entry { padding: 1.125rem 0; border-bottom: 1px solid var(--line); }
+.entry.sign { margin: .75rem 0 .5rem; padding: 1.75rem; border-bottom: 0; }
+.sign h2 { font-size: 1.875rem; }
+.place { font-size: 1.1875rem; overflow-wrap: anywhere; }
+.when { margin-top: .5rem; }
+.coords { color: var(--quiet); font-variant-numeric: tabular-nums; }
+.sign .coords { color: #fff; }
+.sign .button { background: #fff; color: #0b4ea2; }
+.sign .plain { color: #fff; padding: 0; }
+.sign :focus-visible { outline-color: #fff; }

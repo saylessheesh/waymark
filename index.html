@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b4ea2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Waymark">
+<title>Waymark</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>Waymark</h1>
+  <button id="open-setup" class="plain" type="button" hidden>Settings</button>
+</header>
+
+<main id="main" hidden>
+  <form id="share-form" novalidate autocomplete="off">
+    <label for="title">Title</label>
+    <input id="title" type="text" maxlength="100" placeholder="Supermarket" enterkeyhint="next">
+    <label for="place">Street or note <span class="optional">(optional)</span></label>
+    <input id="place" type="text" maxlength="200" placeholder="Main Street 12" enterkeyhint="done">
+    <button id="share" class="sign share" type="submit">
+      <svg viewBox="0 0 48 64" aria-hidden="true"><path fill-rule="evenodd" d="M24 2C11.8 2 2 11.8 2 24c0 15.500 22 38 22 38s22-22.500 22-38C46 11.800 36.200 2 24 2Zm0 14a8 8 0 1 1 0 16 8 8 0 0 1 0-16Z"/></svg>
+      <span id="share-label">Share my location</span>
+    </button>
+  </form>
+  <p id="position" class="position" hidden><span id="coords"></span><span id="accuracy"></span></p>
+  <p id="message" class="message" role="status" hidden></p>
+  <div id="waiting" class="waiting" hidden>
+    <span id="waiting-text"></span>
+    <button id="retry" class="plain" type="button">Send now</button>
+  </div>
+  <p id="last" class="quiet"></p>
+</main>
+
+<main id="setup" hidden>
+  <h2>Set up this phone</h2>
+  <p id="ios-hint" class="message" hidden>On iPhone, install the app first: tap Share, then Add to Home Screen. Open it from there and do this setup inside it.</p>
+  <form id="setup-form" novalidate autocomplete="off">
+    <label for="repo">Repository</label>
+    <input id="repo" type="text" placeholder="username/repository" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <label for="token">Access token</label>
+    <div class="secret"><input id="token" type="password" placeholder="github_pat_…" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"><button class="plain" type="button" data-reveal="token">Show</button></div>
+    <label for="password">Encryption password</label>
+    <div class="secret"><input id="password" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"><button class="plain" type="button" data-reveal="password">Show</button></div>
+    <button id="generate" class="plain inline" type="button">Create one</button>
+    <p id="setup-message" class="message" role="status" hidden></p>
+    <div class="actions">
+      <button id="save" class="button" type="submit">Save</button>
+      <button id="cancel" class="plain" type="button" hidden>Cancel</button>
+    </div>
+  </form>
+  <p class="quiet">The token and password are stored only on this phone.</p>
+</main>
+</body>
+</html>

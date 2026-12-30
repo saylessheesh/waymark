@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b4ea2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Waymark View">
+<title>Waymark View</title>
+<link rel="manifest" href="view-manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="view.js"></script>
+</head>
+<body>
+<header>
+  <h1>Shared locations</h1>
+  <button id="lock" class="plain" type="button" hidden>Lock</button>
+</header>
+
+<main id="unlock" hidden>
+  <p id="ios-hint" class="message" hidden>To install on iPhone, tap Share, then Add to Home Screen. Open it from there and enter the password.</p>
+  <form id="unlock-form" novalidate autocomplete="off">
+    <label for="view-repo">Repository</label>
+    <input id="view-repo" type="text" placeholder="username/repository" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <label for="view-password">Encryption password</label>
+    <div class="secret"><input id="view-password" type="password" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="plain" type="button" data-reveal="view-password">Show</button></div>
+    <label class="check"><input id="remember" type="checkbox" checked> Stay unlocked on this phone</label>
+    <p id="unlock-message" class="message" role="status" hidden></p>
+    <button id="unlock-button" class="button" type="submit">Unlock</button>
+  </form>
+</main>
+
+<main id="viewer" hidden>
+  <div class="bar"><span id="updated" class="quiet"></span><button id="refresh" class="plain" type="button">Refresh</button></div>
+  <p id="message" class="message" role="status" hidden></p>
+  <p id="empty" hidden>No locations yet. They appear here once one is shared.</p>
+  <ul id="list"></ul>
+  <p id="unreadable" class="quiet" hidden></p>
+  <button id="older" class="plain" type="button" hidden>Show older</button>
+</main>
+</body>
+</html>
